@@ -78,7 +78,7 @@ python .\src\main.py --input .\examples\sample_diagnostics.json --provider gemin
 
 ---
 
-## Zusammenspiel mit `ps-client-diagnostics`
+## Zusammenspiel mit `ps-client-diagnostics` & Autonomer Watchdog
 
 ```powershell
 # Schritt 1: Client-Diagnose mit JSON-Export erstellen
@@ -86,6 +86,12 @@ python .\src\main.py --input .\examples\sample_diagnostics.json --provider gemin
 
 # Schritt 2: Generierten JSON-Report mit lokaler KI auswerten lassen
 python .\src\main.py --input ..\ps-client-diagnostics\reports\Diagnostics_*.json --provider ollama
+
+# Autonomer Watchdog (Exception-Based: analysiert neue Reports nur bei WARN/CRIT/FAIL)
+python .\src\watchdog.py --watch-dir ..\ps-client-diagnostics\reports --watch-dir ..\ps-nis2-endpoint-audit\reports --provider ollama
+
+# Optional: Watchdog als tägliche Windows-Aufgabe registrieren (mit -WhatIf prüfbar)
+.\scripts\Register-WatchdogTask.ps1 -DailyTime "08:00" -WhatIf
 ```
 
 ---
