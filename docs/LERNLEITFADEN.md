@@ -21,10 +21,10 @@ Die **Temperature** steuert, wie kreativ oder deterministisch ein Sprachmodell a
 - `0.0 – 0.3`: Sehr sachlich, präzise, wiederholbar → **ideal für IT-Analyse & Code**.
 - `0.7 – 1.0`: Kreativer, abwechslungsreicher → eher für Texte oder Brainstorming.
 
-## 4. Lokale KI mit Ollama vs. Cloud-API (`src/llm_client.py`)
-Technisch sind beide fast identisch: Dein Python-Skript sendet einen **HTTP-POST-Request mit JSON** an eine URL (REST-API) und liest die JSON-Antwort aus.
-- **Ollama (`http://localhost:11434/api/chat`):** Das Modell läuft direkt auf deiner eigenen Hardware. Keine Daten verlassen deinen PC – perfekt für DSGVO-sensible Firmenumgebungen.
-- **Cloud-API (z. B. Gemini):** Das Modell läuft auf Google-Servern und benötigt einen geheimen API-Key (immer über Umgebungsvariablen wie `GEMINI_API_KEY`, **niemals** fest im Code speichern!).
+## 4. Lokale KI mit Ollama (`src/llm_client.py`)
+Technisch sendet dein Python-Skript einen **HTTP-POST-Request mit JSON** an die lokale REST-API von Ollama (`http://localhost:11434/api/chat`) und liest die JSON-Antwort aus.
+- **100 % offline:** Das Modell läuft direkt auf deiner eigenen Hardware. Keine Daten verlassen deinen PC – perfekt für DSGVO- und NIS-2-sensible Firmenumgebungen.
+- **Kein API-Key nötig:** Anders als bei externen Cloud-APIs fallen weder laufende Token-Kosten noch Drittland-Datentransfers an.
 
 ---
 

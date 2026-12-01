@@ -14,7 +14,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from llm_client import LLMClientError, query_demo, query_gemini, query_ollama
+from llm_client import LLMClientError, query_demo, query_ollama
 from main import load_log_content
 from prompts import SYSTEM_PROMPT, build_user_prompt
 from sanitizer import sanitize_text
@@ -115,9 +115,6 @@ def run_watchdog_once(
                 if provider == "ollama":
                     used_model = model or "qwen2.5:7b"
                     analysis = query_ollama(SYSTEM_PROMPT, user_prompt, model=used_model)
-                elif provider == "gemini":
-                    used_model = model or "gemini-2.5-flash"
-                    analysis = query_gemini(SYSTEM_PROMPT, user_prompt, model=used_model)
                 else:
                     used_model = "demo-offline"
                     analysis = query_demo(user_prompt)
@@ -161,7 +158,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--provider",
-        choices=["ollama", "gemini", "demo"],
+        choices=["ollama", "demo"],
         default="ollama",
         help="KI-Provider (Standard: ollama).",
     )

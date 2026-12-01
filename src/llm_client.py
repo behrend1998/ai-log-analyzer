@@ -1,4 +1,4 @@
-"""LLM-Client mit Unterstützung für Ollama (lokal), Gemini (Cloud) und Demo-Modus.
+"""LLM-Client mit Unterstützung für Ollama (lokal & offline) sowie Demo-Modus.
 
 Nutzt ausschließlich die Python-Standardbibliothek (urllib.request), damit keine
 externen Pakete installiert werden müssen.
@@ -7,7 +7,6 @@ externen Pakete installiert werden müssen.
 from __future__ import annotations
 
 import json
-import os
 import urllib.error
 import urllib.request
 
@@ -59,45 +58,6 @@ def query_ollama(
         ) from exc
     except (KeyError, json.JSONDecodeError) as exc:
         raise LLMClientError(f"Unerwartete Antwort von Ollama: {exc}") from exc
-
-
-def query_gemini(
-    system_prompt: str,
-    user_prompt: str,
-    model: str = "gemini-2.5-flash",
-    temperature: float = 0.2,
-    timeout: int = 60,
-) -> str:
-    """Sendet eine Anfrage an die Google Gemini API (benötigt GEMINI_API_KEY)."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise LLMClientError(
-            "Umgebungsvariable 'GEMINI_API_KEY' ist nicht gesetzt. "
-            "Für komplett lokalen Betrieb ohne API-Key nutze '--provider ollama' oder '--provider demo'."
-        )
-
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-    payload = {
-        "systemInstruction": {"parts": [{"text": system_prompt}]},
-        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-        "generationConfig": {"temperature": temperature},
-    }
-
-    req = urllib.request.Request(
-        url=url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data["candidates"][0]["content"]["parts"][0]["text"]
-    except urllib.error.HTTPError as exc:
-        raise LLMClientError(f"Gemini API HTTP-Fehler {exc.code}: {exc.reason}") from exc
-    except (urllib.error.URLError, KeyError, IndexError, json.JSONDecodeError) as exc:
-        raise LLMClientError(f"Fehler bei Gemini-Anfrage: {exc}") from exc
 
 
 def query_demo(user_prompt: str) -> str:

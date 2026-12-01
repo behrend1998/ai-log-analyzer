@@ -13,7 +13,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from llm_client import LLMClientError, query_demo, query_gemini, query_ollama
+from llm_client import LLMClientError, query_demo, query_ollama
 from prompts import SYSTEM_PROMPT, build_user_prompt
 from sanitizer import sanitize_text
 
@@ -64,15 +64,15 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--provider",
-        choices=["ollama", "gemini", "demo"],
+        choices=["ollama", "demo"],
         default="ollama",
-        help="KI-Provider: 'ollama' (lokal & offline), 'gemini' (Cloud) oder 'demo'.",
+        help="KI-Provider: 'ollama' (lokal & offline) oder 'demo' (Beispielanalyse).",
     )
     parser.add_argument(
         "--model",
         type=str,
         default="",
-        help="Optionaler Modellname (Standard: 'qwen2.5:7b' für Ollama, 'gemini-2.5-flash' für Gemini).",
+        help="Optionaler Ollama-Modellname (Standard: 'qwen2.5:7b').",
     )
     parser.add_argument(
         "--output",
@@ -118,9 +118,6 @@ def main() -> int:
         if args.provider == "ollama":
             model = args.model or "qwen2.5:7b"
             analysis = query_ollama(SYSTEM_PROMPT, user_prompt, model=model)
-        elif args.provider == "gemini":
-            model = args.model or "gemini-2.5-flash"
-            analysis = query_gemini(SYSTEM_PROMPT, user_prompt, model=model)
         else:
             model = "demo-offline"
             analysis = query_demo(user_prompt)

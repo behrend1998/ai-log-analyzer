@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/behrend1998/ai-log-analyzer/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Ollama](https://img.shields.io/badge/Local%20LLM-Ollama%20%7C%20Gemini-10b981)
+![Ollama](https://img.shields.io/badge/Local%20LLM-Ollama%20(100%25%20Offline)-10b981)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Python%20StdLib-0ea5e9)
 ![License](https://img.shields.io/badge/License-MIT-22c55e)
 
@@ -29,10 +29,9 @@ flowchart LR
     A["Log-Datei / JSON<br/>(z. B. ps-client-diagnostics)"] --> B["sanitizer.py<br/>(IPs, E-Mails, Userpfade maskieren)"]
     B --> C["prompts.py<br/>(System- & User-Prompt)"]
     C --> D{"LLM-Provider"}
-    D -->|Standard| E["Ollama (Lokal / Offline)"]
-    D -->|Optional| F["Google Gemini API"]
+    D -->|Standard| E["Ollama (Lokal / 100 % Offline)"]
     D -->|Test| G["Demo-Modus"]
-    E & F & G --> H["Markdown-Diagnosebericht<br/>(./reports/)"]
+    E & G --> H["Markdown-Diagnosebericht<br/>(./reports/)"]
 ```
 
 ---
@@ -49,7 +48,7 @@ ai-log-analyzer/
 │   ├── main.py                   # CLI Entry-Point
 │   ├── sanitizer.py              # DSGVO-/Privacy-Filter mit Regex
 │   ├── prompts.py                # Strukturierte IT-Support-Prompts
-│   └── llm_client.py             # REST-Client für Ollama, Gemini & Demo-Modus
+│   └── llm_client.py             # REST-Client für lokales Ollama & Demo-Modus
 ├── tests/
 │   └── test_sanitizer.py         # Unit-Tests (unittest)
 ├── .gitignore
@@ -71,10 +70,6 @@ python -m unittest discover -s tests -v
 # 3. Mit lokalem Ollama-Modell (100 % offline & DSGVO-konform)
 # Voraussetzung: winget install Ollama.Ollama && ollama pull qwen2.5:7b
 python .\src\main.py --input .\examples\sample_diagnostics.json --provider ollama
-
-# 4. Optional mit Google Gemini API (API-Key über Umgebungsvariable)
-$env:GEMINI_API_KEY = "DEIN_API_KEY"
-python .\src\main.py --input .\examples\sample_diagnostics.json --provider gemini
 ```
 
 ---
