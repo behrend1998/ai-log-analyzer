@@ -33,8 +33,8 @@ Technisch sind beide fast identisch: Dein Python-Skript sendet einen **HTTP-POST
 # 1. Ollama installieren
 winget install Ollama.Ollama
 
-# 2. Ein kompaktes, schnelles Modell laden (ca. 2 GB)
-ollama pull llama3.2
+# 2. Ein starkes Modell für Deutsch & PowerShell laden (ca. 4,7 GB)
+ollama pull qwen2.5:7b
 
 # 3. Dein KI-Tool gegen das lokale Modell starten
 python .\src\main.py --input .\examples\sample_diagnostics.json --provider ollama

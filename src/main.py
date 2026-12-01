@@ -72,7 +72,7 @@ def parse_args() -> argparse.Namespace:
         "--model",
         type=str,
         default="",
-        help="Optionaler Modellname (Standard: 'llama3.2' für Ollama, 'gemini-2.5-flash' für Gemini).",
+        help="Optionaler Modellname (Standard: 'qwen2.5:7b' für Ollama, 'gemini-2.5-flash' für Gemini).",
     )
     parser.add_argument(
         "--output",
@@ -116,7 +116,7 @@ def main() -> int:
     print(f"[2/3] Starte Analyse über Provider '{args.provider}'...")
     try:
         if args.provider == "ollama":
-            model = args.model or "llama3.2"
+            model = args.model or "qwen2.5:7b"
             analysis = query_ollama(SYSTEM_PROMPT, user_prompt, model=model)
         elif args.provider == "gemini":
             model = args.model or "gemini-2.5-flash"

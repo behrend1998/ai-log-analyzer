@@ -68,8 +68,8 @@ python .\src\main.py --input .\examples\sample_diagnostics.json --provider demo
 python -m unittest discover -s tests -v
 
 # 3. Mit lokalem Ollama-Modell (100 % offline & DSGVO-konform)
-# Voraussetzung: winget install Ollama.Ollama && ollama pull llama3.2
-python .\src\main.py --input .\examples\sample_diagnostics.json --provider ollama --model llama3.2
+# Voraussetzung: winget install Ollama.Ollama && ollama pull qwen2.5:7b
+python .\src\main.py --input .\examples\sample_diagnostics.json --provider ollama
 
 # 4. Optional mit Google Gemini API (API-Key über Umgebungsvariable)
 $env:GEMINI_API_KEY = "DEIN_API_KEY"

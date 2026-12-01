@@ -19,7 +19,7 @@ class LLMClientError(RuntimeError):
 def query_ollama(
     system_prompt: str,
     user_prompt: str,
-    model: str = "llama3.2",
+    model: str = "qwen2.5:7b",
     base_url: str = "http://localhost:11434",
     temperature: float = 0.2,
     timeout: int = 120,
