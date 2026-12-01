@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit-Tests ausführen (Privacy-Filter & Watchdog)
+        run: python -m unittest discover -s tests -v
+
+      - name: Demo-Analyse & Watchdog Smoke-Test
+        run: |
+          python src/main.py --input examples/sample_diagnostics.json --provider demo
+          python src/watchdog.py --watch-dir examples --provider demo

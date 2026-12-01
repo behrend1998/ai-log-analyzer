@@ -1,5 +1,6 @@
 # ai-log-analyzer
 
+![CI](https://github.com/behrend1998/ai-log-analyzer/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Local%20LLM-Ollama%20%7C%20Gemini-10b981)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Python%20StdLib-0ea5e9)
