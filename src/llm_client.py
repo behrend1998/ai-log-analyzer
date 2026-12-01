@@ -22,7 +22,7 @@ def query_ollama(
     model: str = "qwen2.5:7b",
     base_url: str = "http://localhost:11434",
     temperature: float = 0.2,
-    timeout: int = 120,
+    timeout: int = 300,
 ) -> str:
     """Sendet eine Anfrage an ein lokal laufendes Ollama-Modell (100 % offline)."""
     url = f"{base_url.rstrip('/')}/api/chat"
@@ -47,6 +47,11 @@ def query_ollama(
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             return data["message"]["content"]
+    except TimeoutError as exc:
+        raise LLMClientError(
+            f"Zeitüberschreitung nach {timeout}s bei Modell '{model}'. "
+            "Tipp: Auf reiner CPU ggf. ein kompakteres Modell wie '--model qwen2.5:3b' nutzen."
+        ) from exc
     except urllib.error.URLError as exc:
         raise LLMClientError(
             f"Ollama unter {base_url} nicht erreichbar. Läuft 'ollama serve' und ist "
