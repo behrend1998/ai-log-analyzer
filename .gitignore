@@ -1,0 +1,10 @@
+# Generierte KI-Berichte & Python-Caches
+reports/
+__pycache__/
+*.pyc
+.env
+
+# OS & Editor
+Thumbs.db
+.vscode/
+*.log

@@ -1,0 +1,40 @@
+{
+  "Timestamp": "01.12.2026 09:30:00",
+  "OverallStatus": "WARN",
+  "System": {
+    "ComputerName": "CLIENT-WIN11-01",
+    "OsCaption": "Microsoft Windows 11 Pro",
+    "UsedRamPercent": 64.5
+  },
+  "Events": {
+    "LookbackHours": 24,
+    "CriticalCount": 0,
+    "ErrorCount": 3,
+    "Events": [
+      {
+        "TimeCreated": "01.12.2026 09:12:10",
+        "LogName": "System",
+        "Level": "Error",
+        "EventId": 1014,
+        "Provider": "Microsoft-Windows-DNS-Client",
+        "Message": "Zeitüberschreitung bei der Namensauflösung für den Namen dc01.corp.local über DNS-Server 192.168.10.10."
+      },
+      {
+        "TimeCreated": "01.12.2026 08:55:42",
+        "LogName": "System",
+        "Level": "Error",
+        "EventId": 7031,
+        "Provider": "Service Control Manager",
+        "Message": "Der Dienst Windows Search wurde unerwartet beendet. Kontakt: admin@contoso.de"
+      },
+      {
+        "TimeCreated": "01.12.2026 08:40:15",
+        "LogName": "Application",
+        "Level": "Error",
+        "EventId": 1000,
+        "Provider": "Application Error",
+        "Message": "Fehlerhafte Anwendung unter C:\\Users\\j.behrend\\AppData\\Local\\Temp\\updater.exe"
+      }
+    ]
+  }
+}
